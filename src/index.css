@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "./tema/vanessa/variables.css";
+
+/* Estilos base globales del Tema Vanessa */
+@layer base {
+  body {
+    @apply bg-[var(--color-fondo-principal)] text-[var(--color-texto-principal)] font-poppins;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
