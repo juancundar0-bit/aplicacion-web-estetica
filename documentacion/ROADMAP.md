@@ -7,10 +7,13 @@
 | Sprint 2 | Layout Principal y Navegación | 18/07/2026 | 18/07/2026 | ✅ |
 | Sprint 3 | Dashboard | 19/07/2026 | 19/07/2026 | ✅ |
 | Sprint 4 | Gestión de Clientes | 19/07/2026 | 19/07/2026 | ✅ |
-| Sprint 5 | Sistema de Agendamiento | - | - | ⏳ |
-| Sprint 6 | Control de Caja | - | - | ⏳ |
-| Sprint 7 | Facturación por WhatsApp | - | - | ⏳ |
-| Sprint 8 | Configuración del Negocio | - | - | ⏳ |
-| Sprint 9 | Exportación a Excel | - | - | ⏳ |
-| Sprint 10 | Optimización y QA | - | - | ⏳ |
-| Sprint 11 | Versión 1.0.0 | - | - | ⏳ |
+| Sprint 5 | Sistema de Agendamiento | 19/07/2026 | 19/07/2026 | ✅ |
+| Sprint 6 | Control de Caja | 19/07/2026 | 19/07/2026 | ✅ |
+| Sprint 6.1 | Bugfixes — Clientes y Caja | 19/07/2026 | 19/07/2026 | ✅ |
+| Sprint 7 | Facturación por WhatsApp | 20/07/2026 | 20/07/2026 | ✅ |
+| Sprint 8 | Configuración del Negocio | 20/07/2026 | 20/07/2026 | ✅ |
+| Sprint 8.5 | Sistema de Fidelización (10 visitas = 50% OFF) | 20/07/2026 | 20/07/2026 | ✅ |
+| Sprint 9 | Módulo de Trabajadores (Talento Humano) | - | - | ⏳ |
+| Sprint 10 | Exportación a Excel | - | - | ⏳ |
+| Sprint 11 | Optimización y QA | - | - | ⏳ |
+| Sprint 12 | Versión 1.0.0 | - | - | ⏳ |

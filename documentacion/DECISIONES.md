@@ -19,3 +19,15 @@ El Layout Principal utiliza CSS Grid/Flexbox. En **Desktop** el Sidebar es perma
 
 ## 5. Breadcrumbs Dinámicos
 Los breadcrumbs se generan automáticamente a partir del `pathname` de React Router usando un mapa de traducciones. No se escriben manualmente en cada página.
+
+## 6. useCallback obligatorio en funciones de hooks usadas en useEffect
+Toda función definida dentro de un custom hook (`use*.js`) que sea utilizada como dependencia de un `useEffect` externo **debe estar envuelta en `useCallback`**. De lo contrario, la función obtiene una nueva referencia en cada render, disparando el efecto infinitamente y causando bugs difíciles de rastrear (como formularios que se resetean al escribir). Regla: si la función no tiene dependencias de estado local del hook, usar `useCallback(fn, [])`.
+
+## 7. Inputs nativos sobre librerías de terceros para formularios controlados
+Los campos de formulario (especialmente teléfonos, fechas) deben usar `<input>` nativos de HTML siempre que sea posible. Las librerías externas de inputs (como `react-international-phone`) mantienen estado interno propio que entra en conflicto con el patrón de React controlado (`value` + `onChange`), causando que los campos queden bloqueados o no propaguen cambios. Si se necesita un campo especial (teléfono con bandera, selector de fecha), se construye como componente propio usando inputs nativos.
+
+## 8. Integridad financiera en el módulo de Caja
+- Una sola caja abierta por negocio (restricción en BD con `CASE WHEN activa THEN 1 END UNIQUE`).
+- Los pagos de citas (`pagos_citas`) son **inmutables**: no se editan ni eliminan, solo se registran.
+- Separación estricta entre `citas` (agendamiento), `pagos_citas` (comprobante de cobro) y `transacciones_caja` (movimientos contables de la caja).
+

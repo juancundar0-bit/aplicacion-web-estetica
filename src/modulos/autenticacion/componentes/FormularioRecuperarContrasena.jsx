@@ -3,11 +3,11 @@ import { Mail } from '@/tema/vanessa/iconos';
 import { Input } from '@/componentes/ui/Input';
 import { Boton } from '@/componentes/ui/Boton';
 import { Toast } from '@/componentes/ui/Toast';
-import { usarAutenticacion } from '@/ganchos/usarAutenticacion';
+import { useAutenticacion } from '@/ganchos/useAutenticacion';
 import { validarCorreo } from '../validaciones/autenticacion';
 
 export const FormularioRecuperarContrasena = () => {
-  const { recuperarContrasena } = usarAutenticacion();
+  const { recuperarContrasena } = useAutenticacion();
   const [correo, setCorreo] = useState('');
   const [error, setError] = useState('');
   const [mensaje, setMensaje] = useState('');

@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { usarClientes } from '../ganchos/usarClientes';
+import { useClientes } from '../ganchos/useClientes';
 import { clientes as constClientes } from '../constantes/clientes';
 import { FormularioCliente } from '../componentes/FormularioCliente';
 import { ArrowLeft, Loader } from '@/tema/vanessa/iconos';
@@ -9,16 +9,27 @@ import { toast } from 'react-hot-toast';
 export const PaginaEditarCliente = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { obtenerDetalle, actualizarCliente, actualizarClienteForzado, cargando, error } = usarClientes();
+  const { obtenerDetalle, actualizarCliente, actualizarClienteForzado, cargando } = useClientes();
   const [cliente, setCliente] = useState(null);
+  const [guardando, setGuardando] = useState(false);
   const [datosPendientes, setDatosPendientes] = useState(null);
+  // Ref para evitar que la carga se dispare más de una vez por id
+  const cargadoRef = useRef(false);
 
   useEffect(() => {
+    // Solo ejecutar si el id cambió (nuevo montaje)
+    cargadoRef.current = false;
+  }, [id]);
+
+  useEffect(() => {
+    if (cargadoRef.current) return;
+    cargadoRef.current = true;
+
     const cargarDetalle = async () => {
       try {
         const datos = await obtenerDetalle(id);
         setCliente(datos);
-      } catch (err) {
+      } catch {
         toast.error(constClientes.mensajes.errorCarga);
         navigate('/clientes');
       }
@@ -26,13 +37,15 @@ export const PaginaEditarCliente = () => {
     cargarDetalle();
   }, [id, obtenerDetalle, navigate]);
 
-  const manejarGuardar = async (datosActualizados) => {
+  const manejarGuardar = async (datosActualizados, forzar = false) => {
+    setGuardando(true);
     try {
-      if (datosPendientes) {
+      if (forzar && datosPendientes) {
         await actualizarClienteForzado(id, datosPendientes);
       } else {
         await actualizarCliente(id, datosActualizados);
       }
+      setDatosPendientes(null);
       toast.success(constClientes.mensajes.actualizadoExito);
       navigate(`/clientes/${id}`);
     } catch (err) {
@@ -40,6 +53,8 @@ export const PaginaEditarCliente = () => {
         toast.error(constClientes.formulario.mensajesValidacion.whatsappDuplicado, { duration: 5000 });
         setDatosPendientes(datosActualizados);
       }
+    } finally {
+      setGuardando(false);
     }
   };
 
@@ -72,16 +87,15 @@ export const PaginaEditarCliente = () => {
             datosIniciales={cliente}
             alGuardar={manejarGuardar}
             alCancelar={() => navigate(`/clientes/${id}`)}
-            cargando={cargando}
-            errorGlobal={error}
+            cargando={guardando}
           />
         )}
         {datosPendientes && (
           <div className="mt-4 flex justify-end">
             <button
               type="button"
-              onClick={() => manejarGuardar(datosPendientes)}
-              className="text-sm font-medium text-[var(--color-advertencia)] underline hover:text-opacity-80"
+              onClick={() => manejarGuardar(datosPendientes, true)}
+              className="text-sm font-medium text-[var(--color-advertencia)] underline hover:text-opacity-80 transition-colors"
             >
               Forzar actualización con WhatsApp duplicado
             </button>

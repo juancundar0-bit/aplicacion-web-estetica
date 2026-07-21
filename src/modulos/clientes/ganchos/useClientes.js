@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { clientesServicio } from '../servicios/clientesServicio';
 
-export const usarClientes = (opciones = { cargandoInicial: false }) => {
+export const useClientes = (opciones = { cargandoInicial: false }) => {
   const [cargando, setCargando] = useState(opciones.cargandoInicial);
   const [error, setError] = useState(null);
   
@@ -9,7 +9,7 @@ export const usarClientes = (opciones = { cargandoInicial: false }) => {
   const [total, setTotal] = useState(0);
   const [paginas, setPaginas] = useState(0);
 
-  const limpiarError = () => setError(null);
+  const limpiarError = useCallback(() => setError(null), []);
 
   const cargarClientes = useCallback(async (filtros = { busqueda: '', pagina: 1, limite: 25, activo: true }) => {
     setCargando(true);
@@ -134,7 +134,7 @@ export const usarClientes = (opciones = { cargandoInicial: false }) => {
     }
   };
 
-  const obtenerDetalle = async (id) => {
+  const obtenerDetalle = useCallback(async (id) => {
     setCargando(true);
     limpiarError();
     try {
@@ -147,7 +147,7 @@ export const usarClientes = (opciones = { cargandoInicial: false }) => {
     } finally {
       setCargando(false);
     }
-  };
+  }, []); // Sin dependencias: no usa estado local del hook, solo setters estables
 
   return {
     clientes,

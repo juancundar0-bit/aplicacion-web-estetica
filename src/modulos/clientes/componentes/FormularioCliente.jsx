@@ -1,11 +1,46 @@
 import { useState, useEffect } from 'react';
 import { Input } from '@/componentes/ui/Input';
-import { InputTelefono } from '@/componentes/ui/InputTelefono';
 import { Boton } from '@/componentes/ui/Boton';
 import { Select } from '@/componentes/ui/Select';
 import { clientes } from '../constantes/clientes';
 import { validarFormularioCliente } from '../validaciones/clientes';
 import { AlertCircle } from '@/tema/vanessa/iconos';
+
+// Campo de teléfono simple con prefijo de bandera, sin dependencias externas
+const CampoTelefono = ({ label, name, value, onChange, error, disabled }) => {
+  return (
+    <div className="flex flex-col gap-1.5">
+      {label && (
+        <label className="text-sm font-medium text-[var(--color-texto-principal)]">
+          {label}
+        </label>
+      )}
+      <div className={`flex rounded-xl border overflow-hidden transition-colors ${
+        error
+          ? 'border-[var(--color-error)] focus-within:ring-1 focus-within:ring-[var(--color-error)]'
+          : 'border-[var(--color-bordes)] focus-within:border-[var(--color-principal)] focus-within:ring-1 focus-within:ring-[var(--color-principal)]'
+      }`}>
+        <span className="flex items-center gap-1.5 border-r border-[var(--color-bordes)] bg-[var(--color-fondo-secundario)] px-3 text-sm text-[var(--color-texto-secundario)] select-none whitespace-nowrap">
+          🇨🇴 +57
+        </span>
+        <input
+          type="tel"
+          name={name}
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          placeholder="300 123 4567"
+          className="flex-1 min-w-0 bg-[var(--color-fondo-secundario)] px-3 py-2.5 text-sm text-[var(--color-texto-principal)] outline-none placeholder:text-[var(--color-texto-secundario)]/50 disabled:cursor-not-allowed disabled:opacity-60"
+        />
+      </div>
+      {error && (
+        <span className="text-xs font-medium text-[var(--color-error)] animate-[fadeIn_0.2s_ease-in-out]">
+          {error}
+        </span>
+      )}
+    </div>
+  );
+};
 
 export const FormularioCliente = ({ modo = 'crear', datosIniciales = null, alGuardar, alCancelar, cargando = false, errorGlobal = null }) => {
   const [datos, setDatos] = useState({
@@ -29,7 +64,9 @@ export const FormularioCliente = ({ modo = 'crear', datosIniciales = null, alGua
         whatsapp: datosIniciales.whatsapp || '',
         telefono_secundario: datosIniciales.telefono_secundario || '',
         sexo: datosIniciales.sexo || '',
-        fecha_nacimiento: datosIniciales.fecha_nacimiento || '',
+        fecha_nacimiento: datosIniciales.fecha_nacimiento
+          ? datosIniciales.fecha_nacimiento.split('T')[0]
+          : '',
         direccion: datosIniciales.direccion || '',
         notas: datosIniciales.notas || ''
       });
@@ -39,7 +76,6 @@ export const FormularioCliente = ({ modo = 'crear', datosIniciales = null, alGua
   const manejarCambio = (e) => {
     const { name, value } = e.target;
     setDatos(prev => ({ ...prev, [name]: value }));
-    // Limpiar error del campo al escribir
     if (errores[name]) {
       setErrores(prev => ({ ...prev, [name]: null }));
     }
@@ -48,12 +84,10 @@ export const FormularioCliente = ({ modo = 'crear', datosIniciales = null, alGua
   const manejarEnvio = (e) => {
     e.preventDefault();
     const nuevosErrores = validarFormularioCliente(datos);
-    
     if (Object.keys(nuevosErrores).length > 0) {
       setErrores(nuevosErrores);
       return;
     }
-    
     alGuardar(datos);
   };
 
@@ -86,7 +120,7 @@ export const FormularioCliente = ({ modo = 'crear', datosIniciales = null, alGua
           onChange={manejarCambio}
           disabled={cargando}
         />
-        <InputTelefono
+        <CampoTelefono
           label={constForm.campos.whatsapp}
           name="whatsapp"
           value={datos.whatsapp}
@@ -94,7 +128,7 @@ export const FormularioCliente = ({ modo = 'crear', datosIniciales = null, alGua
           error={errores.whatsapp}
           disabled={cargando}
         />
-        <InputTelefono
+        <CampoTelefono
           label={constForm.campos.telefono_secundario}
           name="telefono_secundario"
           value={datos.telefono_secundario}
@@ -115,7 +149,7 @@ export const FormularioCliente = ({ modo = 'crear', datosIniciales = null, alGua
         <Input
           label={constForm.campos.fecha_nacimiento}
           name="fecha_nacimiento"
-          type="date"
+          tipo="date"
           value={datos.fecha_nacimiento}
           onChange={manejarCambio}
           error={errores.fecha_nacimiento}

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { usarClientes } from '../ganchos/usarClientes';
+import { useClientes } from '../ganchos/useClientes';
 import { clientes as constClientes } from '../constantes/clientes';
 import { TabsDetalleCliente } from '../componentes/TabsDetalleCliente';
 import { ArrowLeft, Edit, Loader, User } from '@/tema/vanessa/iconos';
@@ -11,7 +11,7 @@ import { toast } from 'react-hot-toast';
 export const PaginaDetalleCliente = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { obtenerDetalle, cargando } = usarClientes();
+  const { obtenerDetalle, cargando } = useClientes();
   const [cliente, setCliente] = useState(null);
 
   useEffect(() => {

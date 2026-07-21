@@ -1,10 +1,10 @@
 import { useContext } from 'react';
 import { ContextoAutenticacion } from '@/contexto/ContextoAutenticacion';
 
-export const usarAutenticacion = () => {
+export const useAutenticacion = () => {
   const contexto = useContext(ContextoAutenticacion);
   if (!contexto) {
-    throw new Error('usarAutenticacion debe usarse dentro de un ProveedorAutenticacion');
+    throw new Error('useAutenticacion debe usarse dentro de un ProveedorAutenticacion');
   }
   return contexto;
 };

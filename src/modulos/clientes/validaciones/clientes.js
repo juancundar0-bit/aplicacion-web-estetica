@@ -17,10 +17,10 @@ export const validarWhatsapp = (whatsapp) => {
   if (!whatsapp || whatsapp.trim().length === 0) {
     return 'El WhatsApp es obligatorio.';
   }
-  // Permitir solo números y opcionalmente el signo + al inicio
-  const regex = /^\+?[0-9]{7,15}$/;
-  if (!regex.test(whatsapp.replace(/\s+/g, ''))) {
-    return 'Formato inválido. Debe contener entre 7 y 15 dígitos (Ej: 573001234567).';
+  // Permitir solo números con o sin + al inicio, espacios, o guiones
+  const soloDigitos = whatsapp.replace(/[\s\-\+]/g, '');
+  if (!/^\d{7,15}$/.test(soloDigitos)) {
+    return 'Formato inválido. Debe contener entre 7 y 15 dígitos (Ej: 3001234567).';
   }
   return null;
 };
