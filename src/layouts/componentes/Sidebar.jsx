@@ -6,12 +6,15 @@ import {
   DollarSign,
   MessageSquare,
   Settings,
-  ChevronsLeft
+  ChevronsLeft,
+  Scissors
 } from '@/tema/vanessa/iconos';
 
 const elementosMenu = [
   { ruta: '/', etiqueta: 'Dashboard', Icono: LayoutDashboard },
   { ruta: '/clientes', etiqueta: 'Clientes', Icono: Users },
+  { ruta: '/trabajadores', etiqueta: 'Trabajadores', Icono: Users },
+  { ruta: '/servicios', etiqueta: 'Servicios', Icono: Scissors },
   { ruta: '/agenda', etiqueta: 'Agenda', Icono: CalendarDays },
   { ruta: '/caja', etiqueta: 'Caja', Icono: DollarSign },
   { ruta: '/facturacion', etiqueta: 'Facturación', Icono: MessageSquare },

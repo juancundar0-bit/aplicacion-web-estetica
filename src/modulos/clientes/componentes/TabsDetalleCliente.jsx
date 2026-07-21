@@ -1,5 +1,6 @@
 import { Tabs } from '@/componentes/ui/Tabs';
 import { clientes as constClientes } from '../constantes/clientes';
+import { HistorialPagosCliente } from './HistorialPagosCliente';
 
 export const TabsDetalleCliente = ({ cliente }) => {
   const p = constClientes.detalle.pestanas;
@@ -52,7 +53,7 @@ export const TabsDetalleCliente = ({ cliente }) => {
     {
       id: 'pagos',
       etiqueta: p.pagos,
-      contenido: <div className="py-8 text-center text-[var(--color-texto-secundario)]">Módulo de pagos disponible próximamente (Sprint 6)</div>
+      contenido: <HistorialPagosCliente clienteId={cliente.id} />
     },
     {
       id: 'facturas',

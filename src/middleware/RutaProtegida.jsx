@@ -1,8 +1,8 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { usarAutenticacion } from '@/ganchos/usarAutenticacion';
+import { useAutenticacion } from '@/ganchos/useAutenticacion';
 
 export const RutaProtegida = () => {
-  const { sesion, cargando } = usarAutenticacion();
+  const { sesion, cargando } = useAutenticacion();
 
   if (cargando) {
     return (

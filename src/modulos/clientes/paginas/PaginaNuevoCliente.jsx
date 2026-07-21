@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { usarClientes } from '../ganchos/usarClientes';
-import { usarAutenticacion } from '@/ganchos/usarAutenticacion';
+import { useClientes } from '../ganchos/useClientes';
+import { useAutenticacion } from '@/ganchos/useAutenticacion';
 import { clientes as constClientes } from '../constantes/clientes';
 import { FormularioCliente } from '../componentes/FormularioCliente';
 import { ArrowLeft } from '@/tema/vanessa/iconos';
@@ -9,8 +9,8 @@ import { toast } from 'react-hot-toast';
 
 export const PaginaNuevoCliente = () => {
   const navigate = useNavigate();
-  const { usuario } = usarAutenticacion();
-  const { crearCliente, crearClienteForzado, cargando, error, limpiarError } = usarClientes();
+  const { usuario } = useAutenticacion();
+  const { crearCliente, crearClienteForzado, cargando, error, limpiarError } = useClientes();
   const [datosPendientes, setDatosPendientes] = useState(null);
 
   const manejarGuardar = async (datos) => {

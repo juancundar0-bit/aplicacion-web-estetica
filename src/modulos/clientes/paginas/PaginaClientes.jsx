@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { usarClientes } from '../ganchos/usarClientes';
+import { useClientes } from '../ganchos/useClientes';
 import { clientes as constClientes } from '../constantes/clientes';
 import { TablaClientes } from '../componentes/TablaClientes';
 import { ModalEliminar } from '../componentes/ModalEliminar';
@@ -15,7 +15,7 @@ import { toast } from 'react-hot-toast';
 
 export const PaginaClientes = () => {
   const navigate = useNavigate();
-  const { clientes, total, paginas, cargando, cargarClientes, desactivarCliente } = usarClientes({ cargandoInicial: true });
+  const { clientes, total, paginas, cargando, cargarClientes, desactivarCliente } = useClientes({ cargandoInicial: true });
 
   const [filtros, setFiltros] = useState({
     busqueda: '',

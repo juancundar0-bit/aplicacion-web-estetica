@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import { usarAutenticacion } from '@/ganchos/usarAutenticacion';
+import { useAutenticacion } from '@/ganchos/useAutenticacion';
 import { Sidebar, ContenidoSidebar } from './componentes/Sidebar';
 import { Navbar } from './componentes/Navbar';
 import { Footer } from './componentes/Footer';
 import { Drawer } from '@/componentes/ui/Drawer';
 
 export const LayoutPrincipal = () => {
-  const { usuario, cerrarSesion } = usarAutenticacion();
+  const { usuario, cerrarSesion } = useAutenticacion();
   const [drawerAbierto, setDrawerAbierto] = useState(false);
   const [sidebarColapsado, setSidebarColapsado] = useState(false);
   const location = useLocation();

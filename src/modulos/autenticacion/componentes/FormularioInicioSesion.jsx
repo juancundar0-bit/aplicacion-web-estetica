@@ -3,12 +3,12 @@ import { Mail, Lock } from '@/tema/vanessa/iconos';
 import { Input } from '@/componentes/ui/Input';
 import { Boton } from '@/componentes/ui/Boton';
 import { Toast } from '@/componentes/ui/Toast';
-import { usarAutenticacion } from '@/ganchos/usarAutenticacion';
+import { useAutenticacion } from '@/ganchos/useAutenticacion';
 import { validarFormularioInicioSesion } from '../validaciones/autenticacion';
 import { Link } from 'react-router-dom';
 
 export const FormularioInicioSesion = () => {
-  const { iniciarSesion } = usarAutenticacion();
+  const { iniciarSesion } = useAutenticacion();
   const [correo, setCorreo] = useState('');
   const [contrasena, setContrasena] = useState('');
   const [errores, setErrores] = useState({});

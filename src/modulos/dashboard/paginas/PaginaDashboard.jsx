@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { usarAutenticacion } from '@/ganchos/usarAutenticacion';
+import { useAutenticacion } from '@/ganchos/useAutenticacion';
 import { dashboard } from '@/constantes/dashboard';
 import { obtenerDashboard } from '@/servicios/dashboard/obtenerDashboard';
 import {
@@ -20,7 +20,7 @@ import { AccionRapida } from '@/componentes/ui/AccionRapida';
 import { TablaProximasCitas } from '../componentes/TablaProximasCitas';
 
 export const PaginaDashboard = () => {
-  const { usuario } = usarAutenticacion();
+  const { usuario } = useAutenticacion();
   const navigate = useNavigate();
   const [datos, setDatos] = useState(null);
   const [cargando, setCargando] = useState(true);
