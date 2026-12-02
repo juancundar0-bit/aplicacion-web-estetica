@@ -19,7 +19,7 @@ export const PaginaDetalleCliente = () => {
       try {
         const datos = await obtenerDetalle(id);
         setCliente(datos);
-      } catch (err) {
+      } catch {
         toast.error(constClientes.mensajes.errorCarga);
         navigate('/clientes');
       }

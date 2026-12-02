@@ -44,7 +44,7 @@ export const FormularioInicioSesion = () => {
         throw error;
       }
       // El redireccionamiento lo maneja el RutaPublica al detectar la sesión
-    } catch (error) {
+    } catch {
       const nuevosIntentos = intentos + 1;
       setIntentos(nuevosIntentos);
       

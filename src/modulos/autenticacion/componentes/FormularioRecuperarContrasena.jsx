@@ -35,7 +35,7 @@ export const FormularioRecuperarContrasena = () => {
       
       setEnviado(true);
       setMensaje('Se ha enviado un enlace de recuperación a tu correo electrónico.');
-    } catch (err) {
+    } catch {
       setError('Ocurrió un error al intentar enviar el correo de recuperación.');
     } finally {
       setCargando(false);

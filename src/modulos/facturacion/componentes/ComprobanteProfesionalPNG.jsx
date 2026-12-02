@@ -6,12 +6,10 @@ export const ComprobanteProfesionalPNG = ({
   pago = null,
   cliente = {},
   servicios = [],
-  metodos = [],
   estadoPago = 'Por confirmar',
 }) => {
   if (!pago) return null;
 
-  const subtotal = (pago.monto_total || 0) + (pago.monto_descuento || 0);
   const descuentos = pago.monto_descuento || 0; 
   const total = pago.monto_total || 0;
   const esFidelidad = pago.tipo_descuento === 'fidelidad';
