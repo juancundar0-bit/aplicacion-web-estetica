@@ -4,7 +4,7 @@ import { Modal } from '@/componentes/ui/Modal';
 import { Boton } from '@/componentes/ui/Boton';
 import { Select } from '@/componentes/ui/Select';
 import { useCaja } from '../ganchos/useCaja';
-import { Banknote, CheckCircle2 } from '@/tema/vanessa/iconos';
+import { CheckCircle2 } from '@/tema/vanessa/iconos';
 
 export const ModalCobrarCita = ({ abierto, alCerrar, cita, onCobroExitoso }) => {
   const { caja, registrarTransaccion, cargando: cajaCargando, cargarCajaActual } = useCaja();

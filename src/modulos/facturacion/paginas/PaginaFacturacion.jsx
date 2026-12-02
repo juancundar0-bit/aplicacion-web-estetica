@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { cajaServicio } from '@/modulos/caja/servicios/cajaServicio';
 import { TablaFacturas } from '../componentes/TablaFacturas';
 import { CampoBusqueda } from '@/componentes/ui/CampoBusqueda';
-import { Receipt, TrendingUp, Wallet, RefreshCw } from '@/tema/vanessa/iconos';
+import { Receipt, TrendingUp, RefreshCw } from '@/tema/vanessa/iconos';
 import { formatearMoneda } from '../utilidades/generadorRecibo';
 import { toast } from 'react-hot-toast';
 

@@ -13,7 +13,7 @@
 | Sprint 7 | Facturación por WhatsApp | 20/07/2026 | 20/07/2026 | ✅ |
 | Sprint 8 | Configuración del Negocio | 20/07/2026 | 20/07/2026 | ✅ |
 | Sprint 8.5 | Sistema de Fidelización (10 visitas = 50% OFF) | 20/07/2026 | 20/07/2026 | ✅ |
-| Sprint 9 | Módulo de Trabajadores (Talento Humano) | - | - | ⏳ |
-| Sprint 10 | Exportación a Excel | - | - | ⏳ |
-| Sprint 11 | Optimización y QA | - | - | ⏳ |
+| Sprint 9 | Módulo de Trabajadores (Talento Humano) | - | - | 🔄 Implementado en código |
+| Sprint 10 | Exportación a Excel (Clientes) | - | - | 🔄 Implementado en código |
+| Sprint 11 | Seguridad, Estabilización y QA | 01/12/2026 | - | 🔄 En curso |
 | Sprint 12 | Versión 1.0.0 | - | - | ⏳ |

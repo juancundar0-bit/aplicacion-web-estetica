@@ -10,7 +10,7 @@ import { toast } from 'react-hot-toast';
 export const PaginaNuevoCliente = () => {
   const navigate = useNavigate();
   const { usuario } = useAutenticacion();
-  const { crearCliente, crearClienteForzado, cargando, error, limpiarError } = useClientes();
+  const { crearCliente, crearClienteForzado, cargando, error } = useClientes();
   const [datosPendientes, setDatosPendientes] = useState(null);
 
   const manejarGuardar = async (datos) => {

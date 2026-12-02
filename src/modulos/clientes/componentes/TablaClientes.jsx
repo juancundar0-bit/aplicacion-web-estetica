@@ -1,6 +1,4 @@
 import { Insignia } from '@/componentes/ui/Insignia';
-import { Eye, Edit, Trash2, Phone, MessageCircle, Copy, MoreHorizontal } from '@/tema/vanessa/iconos';
-import { useState, useEffect } from 'react';
 import { clientes as constClientes } from '../constantes/clientes';
 
 export const TablaClientes = ({ 
