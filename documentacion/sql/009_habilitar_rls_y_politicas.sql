@@ -30,7 +30,21 @@ $$;
 REVOKE ALL ON FUNCTION public.es_administrador() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.es_administrador() TO authenticated;
 
--- 2. Endurecer funciones trigger existentes con search_path fijo
+-- 2. Endurecer esquema public, event trigger rls_auto_enable y funciones trigger
+REVOKE CREATE ON SCHEMA public FROM PUBLIC, anon, authenticated;
+
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1
+        FROM pg_proc p
+        JOIN pg_namespace n ON n.oid = p.pronamespace
+        WHERE n.nspname = 'public' AND p.proname = 'rls_auto_enable'
+    ) THEN
+        REVOKE ALL ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated;
+    END IF;
+END $$;
+
 ALTER FUNCTION public.fn_actualizar_timestamp() SET search_path = public;
 ALTER FUNCTION public.fn_clientes_generar_nombre_busqueda() SET search_path = public;
 ALTER FUNCTION public.check_caja_abierta() SET search_path = public;
@@ -357,7 +371,8 @@ BEGIN
     SELECT estado_pago, cliente_id, total_estimado
     INTO v_estado_pago_actual, v_cliente_id, v_total_estimado
     FROM public.citas
-    WHERE id = p_cita_id;
+    WHERE id = p_cita_id
+    FOR UPDATE;
 
     IF NOT FOUND THEN
         RAISE EXCEPTION 'La cita especificada no existe.';
@@ -365,6 +380,11 @@ BEGIN
 
     IF v_estado_pago_actual = 'pagada' THEN
         RAISE EXCEPTION 'La cita ya se encuentra pagada. No se puede cobrar dos veces.';
+    END IF;
+
+    IF p_cita_id IS NULL OR p_caja_id IS NULL OR p_monto IS NULL OR p_metodo IS NULL
+       OR p_monto_descuento IS NULL OR p_porcentaje_descuento IS NULL THEN
+        RAISE EXCEPTION 'Parámetros obligatorios nulos en el cobro de cita.';
     END IF;
 
     IF p_monto < 0 OR p_porcentaje_descuento < 0 OR p_porcentaje_descuento > 100 OR p_monto_descuento < 0 THEN
@@ -406,6 +426,48 @@ BEGIN
     RETURN v_pago_id;
 END;
 $$;
+
+-- 9.5 Endurecer public.obtener_resumen_financiero(timestamptz, timestamptz)
+--     Convertida a SECURITY INVOKER + verificación es_administrador() + search_path fijo.
+--     Se conserva la firma, tipos de retorno y fórmula SUM/CASE original entre fechas.
+CREATE OR REPLACE FUNCTION public.obtener_resumen_financiero(
+    p_fecha_inicio TIMESTAMPTZ,
+    p_fecha_fin TIMESTAMPTZ
+)
+RETURNS TABLE (
+    total_ingresos NUMERIC,
+    total_egresos NUMERIC,
+    ganancia_neta NUMERIC
+)
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = public
+AS $$
+BEGIN
+    IF NOT public.es_administrador() THEN
+        RAISE EXCEPTION 'Acceso denegado: se requiere perfil de administrador.';
+    END IF;
+
+    IF p_fecha_inicio IS NULL OR p_fecha_fin IS NULL THEN
+        RAISE EXCEPTION 'Las fechas de inicio y fin son obligatorias.';
+    END IF;
+
+    RETURN QUERY
+    SELECT
+        COALESCE(SUM(CASE WHEN t.tipo = 'ingreso' THEN t.monto ELSE 0 END), 0)::NUMERIC AS total_ingresos,
+        COALESCE(SUM(CASE WHEN t.tipo = 'egreso' THEN t.monto ELSE 0 END), 0)::NUMERIC AS total_egresos,
+        (
+            COALESCE(SUM(CASE WHEN t.tipo = 'ingreso' THEN t.monto ELSE 0 END), 0) -
+            COALESCE(SUM(CASE WHEN t.tipo = 'egreso' THEN t.monto ELSE 0 END), 0)
+        )::NUMERIC AS ganancia_neta
+    FROM public.transacciones_caja t
+    WHERE t.fecha >= p_fecha_inicio
+      AND t.fecha <= p_fecha_fin;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.obtener_resumen_financiero(TIMESTAMPTZ, TIMESTAMPTZ) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.obtener_resumen_financiero(TIMESTAMPTZ, TIMESTAMPTZ) TO authenticated;
 
 REVOKE ALL ON FUNCTION public.rpc_obtener_estado_lealtad(UUID) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.rpc_obtener_estado_lealtad(UUID) TO authenticated;
