@@ -39,11 +39,18 @@ ALTER TABLE public.transacciones_caja ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.configuracion      ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.trabajadores       ENABLE ROW LEVEL SECURITY;
 
--- 3. Revocar permisos innecesarios al rol anónimo (anon)
+-- 3. Revocar permisos innecesarios al rol anónimo (anon) y otorgar permisos base mínimos a authenticated
 REVOKE ALL ON public.perfiles, public.clientes, public.servicios,
               public.citas, public.citas_servicios, public.cajas,
               public.pagos, public.transacciones_caja, public.configuracion,
-              public.trabajadores FROM anon;
+              public.trabajadores FROM PUBLIC, anon;
+
+GRANT SELECT, UPDATE ON public.perfiles TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.clientes, public.cajas, public.pagos,
+                                public.transacciones_caja, public.configuracion,
+                                public.trabajadores TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.servicios, public.citas,
+                                        public.citas_servicios TO authenticated;
 
 -- 4. Políticas para public.perfiles (solo lectura y actualización propia)
 DROP POLICY IF EXISTS "perfiles_select_propio" ON public.perfiles;
@@ -145,6 +152,12 @@ GRANT EXECUTE ON FUNCTION public.rpc_obtener_estado_lealtad(UUID) TO authenticat
 
 REVOKE ALL ON FUNCTION public.rpc_resumen_trabajador(UUID, DATE, DATE) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.rpc_resumen_trabajador(UUID, DATE, DATE) TO authenticated;
+
+REVOKE ALL ON FUNCTION public.rpc_historial_actividad_trabajador(UUID, DATE, DATE) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.rpc_historial_actividad_trabajador(UUID, DATE, DATE) TO authenticated;
+
+REVOKE ALL ON FUNCTION public.rpc_completar_y_cobrar_cita(UUID, UUID, NUMERIC, metodo_pago, TEXT, UUID, NUMERIC, NUMERIC, descuento_tipo, JSONB) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.rpc_completar_y_cobrar_cita(UUID, UUID, NUMERIC, metodo_pago, TEXT, UUID, NUMERIC, NUMERIC, descuento_tipo, JSONB) TO authenticated;
 
 REVOKE ALL ON public.vista_caja_periodos FROM anon;
 GRANT SELECT ON public.vista_caja_periodos TO authenticated;
