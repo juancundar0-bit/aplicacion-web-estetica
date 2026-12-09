@@ -55,7 +55,7 @@ export const PaginaClientes = () => {
     try {
       await desactivarCliente(clienteAEliminar.id);
       setClienteAEliminar(null);
-    } catch (err) {
+    } catch {
       // Error manejado en el hook
     } finally {
       setDesactivando(false);

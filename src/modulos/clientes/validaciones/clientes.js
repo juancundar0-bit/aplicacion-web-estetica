@@ -1,5 +1,3 @@
-import { clientes } from '../constantes/clientes';
-
 export const validarNombre = (nombre) => {
   if (!nombre || nombre.trim().length === 0) {
     return 'El nombre es obligatorio.';
@@ -18,7 +16,7 @@ export const validarWhatsapp = (whatsapp) => {
     return 'El WhatsApp es obligatorio.';
   }
   // Permitir solo números con o sin + al inicio, espacios, o guiones
-  const soloDigitos = whatsapp.replace(/[\s\-\+]/g, '');
+  const soloDigitos = whatsapp.replace(/[\s\-+]/g, '');
   if (!/^\d{7,15}$/.test(soloDigitos)) {
     return 'Formato inválido. Debe contener entre 7 y 15 dígitos (Ej: 3001234567).';
   }

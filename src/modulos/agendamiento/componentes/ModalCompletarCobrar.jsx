@@ -21,7 +21,7 @@ const METODOS = [
 /* ---------------------------------------------------------------
    Mini barra de progreso de lealtad (para el modal)
    --------------------------------------------------------------- */
-const BarraLealtadModal = ({ visitas, sigVisita, aplica }) => {
+const BarraLealtadModal = ({ visitas: _visitas, sigVisita, aplica }) => {
   const ciclo    = ((sigVisita - 1) % 10) || (aplica ? 10 : 0);
   const pct      = aplica ? 100 : Math.round((ciclo / 10) * 100);
   const colorBar = aplica ? '#10B981' : 'var(--color-principal)';

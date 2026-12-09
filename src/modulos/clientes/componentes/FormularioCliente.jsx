@@ -42,7 +42,7 @@ const CampoTelefono = ({ label, name, value, onChange, error, disabled }) => {
   );
 };
 
-export const FormularioCliente = ({ modo = 'crear', datosIniciales = null, alGuardar, alCancelar, cargando = false, errorGlobal = null }) => {
+export const FormularioCliente = ({ modo: _modo = 'crear', datosIniciales = null, alGuardar, alCancelar, cargando = false, errorGlobal = null }) => {
   const [datos, setDatos] = useState({
     nombre: '',
     apellidos: '',

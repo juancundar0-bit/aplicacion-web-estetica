@@ -19,7 +19,7 @@ export const PaginaTrabajadores = () => {
       setCargando(true);
       const data = await trabajadoresServicio.obtenerTrabajadores();
       setTrabajadores(data || []);
-    } catch (error) {
+    } catch {
       toast.error('Error al cargar la lista de trabajadores');
     } finally {
       setCargando(false);
@@ -41,7 +41,7 @@ export const PaginaTrabajadores = () => {
       }
       setModalTrabajador(false);
       cargarTrabajadores();
-    } catch (error) {
+    } catch {
       toast.error('Error al guardar el trabajador');
     }
   };
@@ -52,7 +52,7 @@ export const PaginaTrabajadores = () => {
       await trabajadoresServicio.cambiarEstadoTrabajador(id, nuevoEstado);
       toast.success(`Trabajador ${nuevoEstado === 'activo' ? 'activado' : 'desactivado'}`);
       cargarTrabajadores();
-    } catch (error) {
+    } catch {
       toast.error('Error al cambiar el estado');
     }
   };

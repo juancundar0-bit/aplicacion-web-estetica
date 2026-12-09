@@ -127,7 +127,7 @@ export const ModalCita = ({ abierto, alCerrar, alGuardar, citaEdicion, cargando,
 
     try {
       await alGuardar(payload, serviciosSeleccionados, usuario?.id);
-    } catch (error) {
+    } catch {
       // El error se maneja y se muestra el toast en PaginaAgenda
     }
   };

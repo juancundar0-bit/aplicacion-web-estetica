@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
-import { Send, Loader, ClipboardCopy } from '@/tema/vanessa/iconos';
+import { Send, Loader } from '@/tema/vanessa/iconos';
 import { Modal } from '@/componentes/ui/Modal';
 import { toast } from 'react-hot-toast';
 import { toBlob } from 'html-to-image';
-import { etiquetaMetodoPago, numerarRecibo } from '../utilidades/generadorRecibo';
+import { etiquetaMetodoPago } from '../utilidades/generadorRecibo';
 import ComprobanteProfesional from './ComprobanteProfesional';
 import ComprobanteProfesionalPNG from './ComprobanteProfesionalPNG';
 

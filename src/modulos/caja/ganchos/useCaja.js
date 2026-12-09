@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { cajaServicio } from '../servicios/cajaServicio';
 
-export const useCaja = (opciones = { cargarAlMontar: true }) => {
+export const useCaja = (_opciones = { cargarAlMontar: true }) => {
   const [cargando, setCargando] = useState(false);
   const [error, setError] = useState(null);
   const [caja, setCaja] = useState(null); // Caja actual abierta (null si no hay)
